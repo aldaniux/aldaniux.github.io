@@ -58,6 +58,7 @@
         color: #f2f5fa;
         text-align: center;
         padding: 64px 20px 56px;
+        overflow: hidden;
       }
       .hero .rule {
         width: 56px; height: 2px; background: var(--gold);
@@ -307,6 +308,26 @@
       .products .price { font-weight: 700; color: var(--gold); white-space: nowrap; }
       @media (prefers-color-scheme: dark) { .products .price { color: var(--gold-soft); } }
 
+      /* ---------- Redes sociales ---------- */
+      .social-mark {
+        width: 116px; height: 116px;
+        border-radius: 50%;
+        background: var(--navy);
+        border: 3px solid var(--gold);
+        box-shadow: 0 8px 20px rgba(11, 29, 58, 0.22);
+        display: flex; align-items: center; justify-content: center;
+      }
+      @media (prefers-color-scheme: dark) { .social-mark { background: var(--navy-2); } }
+      .social-mark svg { width: 56px; height: 56px; fill: var(--gold-soft); }
+      .card .handle {
+        display: block;
+        margin-top: 2px;
+        font-weight: 700;
+        color: var(--gold);
+        font-size: 1.02rem;
+      }
+      @media (prefers-color-scheme: dark) { .card .handle { color: var(--gold-soft); } }
+
       /* ---------- Discovery ---------- */
       .paths {
         list-style: none;
@@ -384,6 +405,7 @@
             <a href="#libros">Libros</a>
             <a href="#tiendas">Tiendas</a>
             <a href="#canales">Canales</a>
+            <a href="#redes">Redes</a>
             <a href="#contacto">Contacto</a>
           </nav>
         </div>
@@ -574,6 +596,42 @@
         </div>
       </section>
 
+      <!-- REDES SOCIALES -->
+      <section id="redes" aria-labelledby="redes-title">
+        <div class="section-head">
+          <h2 id="redes-title">Redes sociales</h2>
+          <p>Sigue a ALDANIUX en Instagram y Facebook: novedades, diseños nuevos y contenido de la tienda.</p>
+          <div class="rule" aria-hidden="true"></div>
+        </div>
+        <div class="grid">
+          <article class="card">
+            <span class="social-mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23a3.7 3.7 0 0 1-.9 1.38c-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41a3.7 3.7 0 0 1-1.38-.9 3.7 3.7 0 0 1-.9-1.38c-.16-.42-.36-1.06-.41-2.23C2.21 15.58 2.2 15.2 2.2 12s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41C8.42 2.21 8.8 2.2 12 2.2Zm0 1.8c-3.15 0-3.53.01-4.78.07-1.08.05-1.67.23-2.06.38-.52.2-.89.44-1.28.83-.39.39-.63.76-.83 1.28-.15.39-.33.98-.38 2.06C2.81 8.47 2.8 8.85 2.8 12s.01 3.53.07 4.78c.05 1.08.23 1.67.38 2.06.2.52.44.89.83 1.28.39.39.76.63 1.28.83.39.15.98.33 2.06.38 1.25.06 1.63.07 4.78.07s3.53-.01 4.78-.07c1.08-.05 1.67-.23 2.06-.38.52-.2.89-.44 1.28-.83.39-.39.63-.76.83-1.28.15-.39.33-.98.38-2.06.06-1.25.07-1.63.07-4.78s-.01-3.53-.07-4.78c-.05-1.08-.23-1.67-.38-2.06a2.87 2.87 0 0 0-.83-1.28 2.87 2.87 0 0 0-1.28-.83c-.39-.15-.98-.33-2.06-.38C15.53 4.01 15.15 4 12 4Zm0 3.06a4.94 4.94 0 1 1 0 9.88 4.94 4.94 0 0 1 0-9.88Zm0 8.15a3.21 3.21 0 1 0 0-6.42 3.21 3.21 0 0 0 0 6.42Zm6.42-8.36a1.15 1.15 0 1 1-2.31 0 1.15 1.15 0 0 1 2.31 0Z"/></svg>
+            </span>
+            <h3>Instagram</h3>
+            <span class="handle">@aldaniux.shop</span>
+            <p>Diseños nuevos, productos de la tienda y novedades de la marca.</p>
+            <div class="spacer"></div>
+            <a class="btn" href="https://www.instagram.com/aldaniux.shop/" target="_blank" rel="noopener">
+              Seguir en Instagram
+            </a>
+          </article>
+
+          <article class="card">
+            <span class="social-mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5.02 3.66 9.18 8.44 9.94v-7.03H7.9v-2.9h2.54V9.85c0-2.52 1.5-3.9 3.77-3.9 1.1 0 2.24.2 2.24.2v2.46H15.2c-1.24 0-1.63.78-1.63 1.57v1.88h2.78l-.45 2.9h-2.33V22c4.78-.76 8.44-4.92 8.44-9.94Z"/></svg>
+            </span>
+            <h3>Facebook</h3>
+            <span class="handle">Página «Aldaniux»</span>
+            <p>La página oficial de la marca: lanzamientos, ofertas y comunidad.</p>
+            <div class="spacer"></div>
+            <a class="btn" href="https://www.facebook.com/profile.php?id=61597350060726" target="_blank" rel="noopener">
+              Seguir en Facebook
+            </a>
+          </article>
+        </div>
+      </section>
+
       <!-- CÓMO LLEGAR -->
       <section id="encuentranos" aria-labelledby="encuentranos-title">
         <div class="section-head">
@@ -607,6 +665,10 @@
       <p style="margin:0;">Soporte y contacto:</p>
       <a class="mail" href="mailto:daldana.apps@gmail.com">daldana.apps@gmail.com</a>
       <div class="links">
+        <a href="https://www.instagram.com/aldaniux.shop/" target="_blank" rel="noopener">Instagram</a>
+        <span aria-hidden="true">·</span>
+        <a href="https://www.facebook.com/profile.php?id=61597350060726" target="_blank" rel="noopener">Facebook</a>
+        <span aria-hidden="true">·</span>
         <a href="https://muse.ai/s/politicas-de-privacidad-apps-de-diego-xnxh72xx90xnxyxn9/E5Oduas5QBAJp_28c-zjKy8o7z-MLmosOUd6LuSg3js" target="_blank" rel="noopener">Política de privacidad</a>
       </div>
       <p class="copy">© 2026 Aldaniux</p>
