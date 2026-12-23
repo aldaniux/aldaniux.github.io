@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mezclador para dormir · ALDANIUX</title>
+<meta name="description" content="Mezcla lluvia, chimenea y piano a tu gusto para dormir. Con temporizador de apagado.">
+<style>
+  :root{
+    --fondo:#0d1020; --fondo2:#171b31; --tarjeta:#1d2240; --borde:#2e3560;
+    --texto:#f2ecdf; --suave:#b9b4c9; --acento:#e8c37a; --acento2:#8fb8e8;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:radial-gradient(120% 90% at 50% 0%,var(--fondo2) 0%,var(--fondo) 60%);
+    color:var(--texto); min-height:100vh;
+    display:flex; flex-direction:column; align-items:center;
+    padding:28px 16px 36px;
+  }
+  header{text-align:center; max-width:560px}
+  .marca{letter-spacing:.35em; font-size:.8rem; color:var(--acento); margin:0 0 8px}
+  h1{margin:0 0 8px; font-size:clamp(1.7rem,6vw,2.4rem); font-weight:650}
+  .sub{margin:0; color:var(--suave); line-height:1.5}
+  main{width:100%; max-width:560px; margin-top:26px}
+  .tarjeta{
+    background:var(--tarjeta); border:1px solid var(--borde); border-radius:18px;
+    padding:20px; box-shadow:0 18px 40px rgba(0,0,0,.35);
+  }
+  .pista{padding:14px 2px}
+  .pista + .pista{border-top:1px solid var(--borde)}
+  .fila{display:flex; justify-content:space-between; align-items:baseline; gap:12px}
+  label{font-size:1.05rem; font-weight:600}
+  .icono{margin-right:8px}
+  .valor{color:var(--acento); font-variant-numeric:tabular-nums; min-width:3.2em; text-align:right}
+  input[type="range"]{
+    width:100%; margin:14px 0 2px; height:32px; accent-color:var(--acento);
+    cursor:pointer; background:transparent;
+  }
+  .temporizador{margin-top:18px}
+  .temporizador p{margin:0 0 10px; font-weight:600}
+  .opciones{display:flex; flex-wrap:wrap; gap:8px}
+  .opciones button{
+    flex:1 1 auto; padding:11px 10px; border-radius:999px; cursor:pointer;
+    border:1px solid var(--borde); background:transparent; color:var(--texto);
+    font-size:.95rem; font-family:inherit;
+  }
+  .opciones button[aria-pressed="true"]{
+    background:var(--acento); border-color:var(--acento); color:#241a05; font-weight:700;
+  }
+  .opciones button:focus-visible, #btnPlay:focus-visible, a:focus-visible{
+    outline:3px solid var(--acento2); outline-offset:2px;
+  }
+  #btnPlay{
+    width:100%; margin-top:22px; padding:16px; border:0; border-radius:999px;
+    background:var(--acento); color:#241a05; font-size:1.15rem; font-weight:750;
+    font-family:inherit; cursor:pointer;
+  }
+  #btnPlay:active{transform:scale(.99)}
+  #estado{margin:14px 0 0; text-align:center; color:var(--suave); min-height:1.4em}
+  footer{margin-top:26px; text-align:center; color:var(--suave); line-height:1.7; max-width:560px}
+  footer a{color:var(--acento2)}
+  @media (max-width:420px){
+    body{padding:20px 12px 28px}
+    .tarjeta{padding:16px}
+  }
+</style>
+</head>
+<body>
+<header>
+  <p class="marca">ALDANIUX</p>
+  <h1>Mezclador para dormir</h1>
+  <p class="sub">Combina lluvia, chimenea y piano al volumen que quieras.
+  Pon el temporizador y a descansar: el sonido se apaga solo, poco a poco.</p>
+</header>
+
+<main>
+  <section class="tarjeta" aria-label="Controles del mezclador">
+    <div class="pista">
+      <div class="fila">
+        <label for="vol-lluvia"><span class="icono" aria-hidden="true">🌧️</span>Lluvia</label>
+        <span class="valor" id="val-lluvia">70%</span>
+      </div>
+      <input type="range" id="vol-lluvia" min="0" max="100" step="1" value="70"
+             aria-label="Volumen de la lluvia">
+    </div>
+
+    <div class="pista">
+      <div class="fila">
+        <label for="vol-chimenea"><span class="icono" aria-hidden="true">🔥</span>Chimenea</label>
+        <span class="valor" id="val-chimenea">50%</span>
+      </div>
+      <input type="range" id="vol-chimenea" min="0" max="100" step="1" value="50"
+             aria-label="Volumen de la chimenea">
+    </div>
+
+    <div class="pista">
+      <div class="fila">
+        <label for="vol-piano"><span class="icono" aria-hidden="true">🎹</span>Piano</label>
+        <span class="valor" id="val-piano">40%</span>
+      </div>
+      <input type="range" id="vol-piano" min="0" max="100" step="1" value="40"
+             aria-label="Volumen del piano">
+    </div>
+
+    <div class="temporizador">
+      <p id="etiqueta-temporizador">Temporizador de apagado</p>
+      <div class="opciones" role="group" aria-labelledby="etiqueta-temporizador">
+        <button type="button" data-minutos="0" aria-pressed="true">Sin temporizador</button>
+        <button type="button" data-minutos="15" aria-pressed="false">15 min</button>
+        <button type="button" data-minutos="30" aria-pressed="false">30 min</button>
+        <button type="button" data-minutos="60" aria-pressed="false">60 min</button>
+      </div>
+    </div>
+
+    <button type="button" id="btnPlay" aria-pressed="false">▶ Reproducir</button>
+    <p id="estado" role="status" aria-live="polite">Listo. Ajusta la mezcla y pulsa Reproducir.</p>
+  </section>
+</main>
+
+<footer>
+  <p>Más música y sonidos para descansar:<br>
+  <a href="https://aldaniux.bandcamp.com">aldaniux.bandcamp.com</a> ·
+  <a href="https://aldaniux.github.io">aldaniux.github.io</a></p>
+</footer>
+
+<audio id="audio-lluvia" src="lluvia.mp3" loop preload="auto"></audio>
+<audio id="audio-chimenea" src="chimenea.mp3" loop preload="auto"></audio>
+<audio id="audio-piano" src="piano.mp3" loop preload="auto"></audio>
+
+<script>
+"use strict";
+
+// Cada pista: su <audio>, su slider y su etiqueta de porcentaje.
+var pistas = ["lluvia", "chimenea", "piano"].map(function (nombre) {
+  return {
+    nombre: nombre,
+    audio: document.getElementById("audio-" + nombre),
+    slider: document.getElementById("vol-" + nombre),
+    valor: document.getElementById("val-" + nombre)
+  };
+});
+var btnPlay = document.getElementById("btnPlay");
+var estado = document.getElementById("estado");
+var botonesTimer = Array.prototype.slice.call(
+  document.querySelectorAll(".opciones button[data-minutos]"));
+
+var reproduciendo = false;
+var minutosTimer = 0;        // 0 = sin temporizador
+var segundosRestantes = 0;   // cuenta atrás mientras suena
+var intervalo = null;
+var factorApagado = 1;       // 1 normal; baja a 0 en los últimos 30 s
+
+function aplicarVolumenes() {
+  pistas.forEach(function (p) {
+    var v = Number(p.slider.value) / 100;
+    p.valor.textContent = p.slider.value + "%";
+    // Curva cuadrática: el slider se siente parejo al oído.
+    p.audio.volume = Math.min(1, Math.max(0, v * v * factorApagado));
+  });
+}
+
+function formatoTiempo(segundos) {
+  var m = Math.floor(segundos / 60);
+  var s = segundos % 60;
+  return m + ":" + (s < 10 ? "0" : "") + s;
+}
+
+function actualizarEstado() {
+  if (!reproduciendo) {
+    estado.textContent = "En pausa. Pulsa Reproducir cuando quieras seguir.";
+  } else if (minutosTimer > 0) {
+    estado.textContent = "Sonando… se apaga en " + formatoTiempo(segundosRestantes) + ".";
+  } else {
+    estado.textContent = "Sonando en bucle, sin temporizador.";
+  }
+}
+
+function detenerIntervalo() {
+  if (intervalo !== null) { clearInterval(intervalo); intervalo = null; }
+}
+
+function pausar(mensaje) {
+  pistas.forEach(function (p) { p.audio.pause(); });
+  reproduciendo = false;
+  detenerIntervalo();
+  factorApagado = 1;
+  aplicarVolumenes();
+  btnPlay.textContent = "▶ Reproducir";
+  btnPlay.setAttribute("aria-pressed", "false");
+  if (mensaje) { estado.textContent = mensaje; } else { actualizarEstado(); }
+}
+
+function tick() {
+  if (minutosTimer <= 0) { return; }
+  segundosRestantes -= 1;
+  if (segundosRestantes <= 0) {
+    segundosRestantes = 0;
+    pausar("Temporizador cumplido. Que descanses. 🌙");
+    return;
+  }
+  // Últimos 30 segundos: bajada suave hasta el silencio.
+  factorApagado = segundosRestantes < 30 ? segundosRestantes / 30 : 1;
+  aplicarVolumenes();
+  actualizarEstado();
+}
+
+function reproducir() {
+  factorApagado = 1;
+  aplicarVolumenes();
+  var promesas = pistas.map(function (p) { return p.audio.play(); });
+  Promise.all(promesas).then(function () {
+    reproduciendo = true;
+    btnPlay.textContent = "⏸ Pausar";
+    btnPlay.setAttribute("aria-pressed", "true");
+    detenerIntervalo();
+    intervalo = setInterval(tick, 1000);
+    actualizarEstado();
+  }).catch(function () {
+    pausar("No se pudo reproducir. Revisa que lluvia.mp3, chimenea.mp3 y piano.mp3 estén junto a esta página.");
+  });
+}
+
+btnPlay.addEventListener("click", function () {
+  if (reproduciendo) { pausar(); } else { reproducir(); }
+});
+
+pistas.forEach(function (p) {
+  p.slider.addEventListener("input", aplicarVolumenes);
+});
+
+botonesTimer.forEach(function (btn) {
+  btn.addEventListener("click", function () {
+    minutosTimer = Number(btn.getAttribute("data-minutos"));
+    segundosRestantes = minutosTimer * 60;
+    factorApagado = 1;
+    aplicarVolumenes();
+    botonesTimer.forEach(function (b) {
+      b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+    });
+    if (reproduciendo) { actualizarEstado(); }
+    else if (minutosTimer > 0) {
+      estado.textContent = "Temporizador listo: se apagará a los " + minutosTimer + " min de sonar.";
+    } else {
+      estado.textContent = "Sin temporizador: sonará en bucle hasta que pauses.";
+    }
+  });
+});
+
+aplicarVolumenes();
+</script>
+</body>
+</html>
