@@ -1,0 +1,37 @@
+name: Editar index temporal
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  editar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Editar index.html
+        run: |
+          python3 - <<'PY'
+          import re, os
+          p='index.html'
+          s=open(p,encoding='utf-8').read()
+          if '/mezclador-dormir/' not in s or 'daldana.apps@gmail.com' not in s:
+              inner='<p style="text-align:center;margin:16px 0"><a href="/mezclador-dormir/">\U0001F3A7 Mezclador para dormir</a></p><p style="text-align:center;margin:16px 0">Contacto: <a href="mailto:daldana.apps@gmail.com">daldana.apps@gmail.com</a></p>'
+              m=list(re.finditer(r'</footer\s*>',s,re.I))
+              if m:
+                  i=m[-1].start(); s=s[:i]+inner+s[i:]
+              else:
+                  block='<footer>'+inner+'</footer>'
+                  m=list(re.finditer(r'</body\s*>',s,re.I))
+                  if m:
+                      i=m[-1].start(); s=s[:i]+block+s[i:]
+                  else:
+                      s=s+block
+              open(p,'w',encoding='utf-8').write(s)
+          os.remove('.github/workflows/editar-index.yml')
+          PY
+      - name: Commit a main
+        run: |
+          git config user.name "aldaniux"
+          git config user.email "daldana.apps@gmail.com"
+          git add -A index.html .github/workflows/editar-index.yml
+          git commit -m "Agrega enlace al mezclador y correo de contacto"
+          git push
