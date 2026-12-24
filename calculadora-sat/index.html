@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora SAT para anfitriones Airbnb y Booking · ALDANIUX</title>
+<meta name="description" content="Calcula el IVA a pagar y las retenciones de tu renta vacacional en Airbnb o Booking México: IVA 16%, retención de IVA 8% y retención de ISR 4%.">
+<style>
+  :root{--fondo:#0d1020;--fondo2:#171b31;--tarjeta:#1d2240;--borde:#2e3560;--texto:#f2ecdf;--suave:#b9b4c9;--acento:#e8c37a;--acento2:#8fb8e8}
+  *{box-sizing:border-box} html,body{margin:0;padding:0}
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:radial-gradient(120% 90% at 50% 0%,var(--fondo2) 0%,var(--fondo) 60%);color:var(--texto);min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:28px 16px 36px}
+  header{text-align:center;max-width:560px}
+  .marca{letter-spacing:.35em;font-size:.8rem;color:var(--acento);margin:0 0 8px}
+  h1{margin:0 0 8px;font-size:clamp(1.6rem,6vw,2.3rem);font-weight:650;line-height:1.15}
+  .sub{margin:0;color:var(--suave);line-height:1.5}
+  main{width:100%;max-width:560px;margin-top:26px;display:flex;flex-direction:column;gap:18px}
+  .tarjeta{background:var(--tarjeta);border:1px solid var(--borde);border-radius:18px;padding:20px;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+  .tarjeta h2{margin:0 0 14px;font-size:1.1rem}
+  .campo{margin-bottom:14px} .campo:last-child{margin-bottom:0}
+  label{display:block;font-weight:600;margin-bottom:6px}
+  .ayuda{color:var(--suave);font-size:.88rem;margin:4px 0 0;line-height:1.45}
+  input[type="number"]{width:100%;padding:13px 14px;font-size:1.1rem;border-radius:12px;border:1px solid var(--borde);background:var(--fondo2);color:var(--texto);font-variant-numeric:tabular-nums}
+  input[type="number"]:focus{outline:2px solid var(--acento);outline-offset:1px}
+  .tasas{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+  .tasas label{font-size:.88rem} .tasas input{padding:10px;font-size:1rem;text-align:center}
+  table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+  td{padding:9px 2px;border-bottom:1px solid var(--borde);vertical-align:top}
+  tr:last-child td{border-bottom:none}
+  td.monto{text-align:right;font-weight:600;white-space:nowrap}
+  tr.total td{font-size:1.15rem;color:var(--acento);font-weight:700}
+  .nota{color:var(--suave);font-size:.9rem;line-height:1.55} .nota strong{color:var(--texto)}
+  .compra{text-align:center} .compra p{margin:0 0 14px;line-height:1.55;color:var(--suave)} .compra p strong{color:var(--texto)}
+  .boton{display:inline-block;background:var(--acento);color:#241a05;font-weight:700;text-decoration:none;padding:14px 22px;border-radius:14px;font-size:1.05rem}
+  footer{margin-top:26px;color:var(--suave);font-size:.88rem;text-align:center;line-height:1.6}
+  footer a{color:var(--acento2)}
+</style>
+</head>
+<body>
+<header>
+  <p class="marca">ALDANIUX</p>
+  <h1>Calculadora SAT para anfitriones</h1>
+  <p class="sub">Airbnb y Booking en México: estima tu IVA a pagar del mes con las retenciones de la plataforma.</p>
+</header>
+<main>
+  <section class="tarjeta">
+    <h2>Tus ingresos del mes</h2>
+    <div class="campo">
+      <label for="base">Base de hospedaje sin IVA (MXN)</label>
+      <input type="number" id="base" inputmode="decimal" min="0" step="0.01" placeholder="Ej. 17296.64">
+      <p class="ayuda">Suma la base de Airbnb y Booking del mes, sin IVA y sin comisión de la plataforma. En Booking, el precio de la reserva es la base (no lo dividas entre 1.22).</p>
+    </div>
+    <div class="campo">
+      <label for="acreditable">IVA acreditable de gastos (MXN, opcional)</label>
+      <input type="number" id="acreditable" inputmode="decimal" min="0" step="0.01" placeholder="0.00">
+      <p class="ayuda">IVA de facturas de gastos del departamento que puedas acreditar. Si no tienes, déjalo en cero.</p>
+    </div>
+    <div class="campo">
+      <label>Tasas (%)</label>
+      <div class="tasas">
+        <div><label for="tasaIva">IVA</label><input type="number" id="tasaIva" min="0" step="0.1" value="16"></div>
+        <div><label for="tasaRetIva">Ret. IVA</label><input type="number" id="tasaRetIva" min="0" step="0.1" value="8"></div>
+        <div><label for="tasaRetIsr">Ret. ISR</label><input type="number" id="tasaRetIsr" min="0" step="0.1" value="4"></div>
+      </div>
+      <p class="ayuda">Tasas precargadas del régimen de plataformas. Edítalas solo si tu caso es distinto.</p>
+    </div>
+  </section>
+  <section class="tarjeta" aria-live="polite">
+    <h2>Resultado estimado</h2>
+    <table>
+      <tr><td>Base sin IVA</td><td class="monto" id="rBase">$0.00</td></tr>
+      <tr><td>IVA trasladado</td><td class="monto" id="rIva">$0.00</td></tr>
+      <tr><td>(−) Retención de IVA de la plataforma</td><td class="monto" id="rRetIva">−$0.00</td></tr>
+      <tr><td>(−) IVA acreditable de gastos</td><td class="monto" id="rAcreditable">−$0.00</td></tr>
+      <tr class="total"><td>IVA a pagar</td><td class="monto" id="rIvaPagar">$0</td></tr>
+      <tr><td>Retención de ISR de la plataforma</td><td class="monto" id="rRetIsr">$0.00</td></tr>
+      <tr class="total"><td>ISR adicional estimado</td><td class="monto" id="rIsrAdicional">$0</td></tr>
+    </table>
+    <p class="nota"><strong>Esto es una aproximación para apartar dinero, no tu declaración.</strong> El ISR adicional sale en $0 cuando la retención de la plataforma cubre el ISR del mes, como pasa en el régimen de plataformas con pagos definitivos; tu régimen, tus deducciones y la normativa vigente pueden cambiar el resultado. Verifica siempre en el portal del SAT antes de declarar.</p>
+  </section>
+  <section class="tarjeta compra">
+    <p>¿Quieres llevar el control mes a mes sin hacer cuentas a mano? <strong>Plantilla SAT Airbnb y Booking México</strong>: Excel con fórmulas, guía paso a paso y hojas para otra plataforma y renta directa.</p>
+    <a class="boton" href="https://aldaniux.gumroad.com/l/knhoe" rel="noopener">Ver el paquete · $249 MXN</a>
+    <p class="ayuda" style="margin-top:12px">Descarga instantánea. Actualizaciones incluidas — cuando este paquete crezca, recibes la versión nueva sin costo extra.</p>
+  </section>
+</main>
+<footer>ALDANIUX · <a href="https://aldaniux.github.io/">aldaniux.github.io</a><br>Contacto: daldana.apps@gmail.com</footer>
+<script>
+(function(){
+  var fmt=new Intl.NumberFormat('es-MX',{style:'currency',currency:'MXN',minimumFractionDigits:2});
+  var fmt0=new Intl.NumberFormat('es-MX',{style:'currency',currency:'MXN',minimumFractionDigits:0,maximumFractionDigits:0});
+  function num(id){var v=parseFloat(document.getElementById(id).value);return isFinite(v)&&v>0?v:0;}
+  function calc(){
+    var base=num('base'),acreditable=num('acreditable');
+    var iva=base*num('tasaIva')/100,retIva=base*num('tasaRetIva')/100,retIsr=base*num('tasaRetIsr')/100;
+    var ivaPagar=Math.max(0,iva-retIva-acreditable);
+    document.getElementById('rBase').textContent=fmt.format(base);
+    document.getElementById('rIva').textContent=fmt.format(iva);
+    document.getElementById('rRetIva').textContent='−'+fmt.format(retIva);
+    document.getElementById('rAcreditable').textContent='−'+fmt.format(acreditable);
+    document.getElementById('rIvaPagar').textContent=fmt0.format(Math.round(ivaPagar));
+    document.getElementById('rRetIsr').textContent=fmt.format(retIsr);
+    document.getElementById('rIsrAdicional').textContent=fmt0.format(0);
+  }
+  ['base','acreditable','tasaIva','tasaRetIva','tasaRetIsr'].forEach(function(id){document.getElementById(id).addEventListener('input',calc);});
+  calc();
+})();
+</script>
+</body>
+</html>
